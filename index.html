@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>B52 Máy Bay - Game Rút Xanh</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a2f2a 0%, #03100e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* container game */
+        .game-container {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            border-radius: 64px 64px 48px 48px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            padding: 20px 20px 30px;
+            border: 1px solid #ffd966aa;
+            transition: all 0.2s;
+        }
+
+        /* header số dư + nạp tiền */
+        .balance-panel {
+            background: #000000aa;
+            border-radius: 80px;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #ffcd7e;
+        }
+
+        .balance-box {
+            background: #1f3d39;
+            padding: 5px 18px;
+            border-radius: 40px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-weight: bold;
+        }
+
+        .balance-label {
+            color: #ffecb3;
+            font-size: 0.9rem;
+        }
+
+        .balance-amount {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #ffd966;
+            text-shadow: 0 0 4px #ff9900;
+            letter-spacing: 1px;
+        }
+
+        .vnd-unit {
+            font-size: 0.8rem;
+            color: #ddd;
+        }
+
+        .recharge-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .recharge-btn {
+            background: #ffb347;
+            border: none;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 2px 5px black;
+            transition: 0.1s linear;
+            color: #2c1e0f;
+        }
+
+        .recharge-btn:active {
+            transform: scale(0.96);
+            background: #ff9f1c;
+        }
+
+        /* đặt cược */
+        .bet-area {
+            background: #0f2622;
+            border-radius: 48px;
+            padding: 15px 18px;
+            margin-bottom: 20px;
+        }
+
+        .bet-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .bet-label {
+            color: #ffe0a3;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .bet-input {
+            background: #1f1f1f;
+            border: 1px solid #ffbc6e;
+            border-radius: 60px;
+            padding: 8px 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            width: 140px;
+            text-align: center;
+            color: #ffdd99;
+            outline: none;
+        }
+
+        .bet-preset {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .preset {
+            background: #2b5a51;
+            padding: 6px 16px;
+            border-radius: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.05s linear;
+        }
+
+        .preset:active {
+            background: #ffb347;
+            color: black;
+        }
+
+        /* nút start */
+        .start-btn {
+            background: radial-gradient(circle at 30% 10%, #e0a800, #aa6f00);
+            width: 80%;
+            margin: 12px auto;
+            display: block;
+            text-align: center;
+            padding: 14px 0;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #6b3f00;
+            transition: 0.05s linear;
+            color: white;
+            text-shadow: 0 1px 2px black;
+        }
+
+        .start-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #6b3f00;
+        }
+
+        /* khu vực máy bay và hệ số */
+        .flight-panel {
+            background: #000000aa;
+            border-radius: 48px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .airplane-img {
+            font-size: 5rem;
+            filter: drop-shadow(0 8px 12px black);
+            transition: transform 0.1s;
+        }
+
+        .multiplier {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: #00000088;
+            display: inline-block;
+            padding: 5px 30px;
+            border-radius: 60px;
+            margin: 10px auto;
+            color: #ffcc44;
+            letter-spacing: 2px;
+        }
+
+        .timer-text {
+            font-size: 1rem;
+            color: #ffc285;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .cashout-btn {
+            background: #2e7d32;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.4rem;
+            border: none;
+            cursor: pointer;
+            color: white;
+            width: 60%;
+        }
+
+        .cashout-btn:active {
+            background: #1b5e20;
+        }
+
+        .cashout-btn.disabled-btn, .start-btn.disabled-btn {
+            opacity: 0.5;
+            pointer-events: none;
+            filter: grayscale(0.2);
+        }
+
+        .message-area {
+            background: #271f0e;
+            border-radius: 32px;
+            margin-top: 15px;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #ffcf9a;
+            font-size: 0.85rem;
+        }
+
+        .footer-note {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 18px;
+            color: #bcb09b;
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <!-- Số dư + nạp tiền -->
+    <div class="balance-panel">
+        <div class="balance-box">
+            <span class="balance-label">💰 SỐ DƯ</span>
+            <span class="balance-amount" id="balanceDisplay">0</span>
+            <span class="vnd-unit">VND</span>
+        </div>
+        <div class="recharge-area" id="rechargeArea">
+            <!-- các mệnh giá nạp -->
+        </div>
+    </div>
+
+    <!-- Khu vực đặt cược -->
+    <div class="bet-area">
+        <div class="bet-row">
+            <span class="bet-label">✈️ MỨC CƯỢC</span>
+            <input type="number" id="betAmount" class="bet-input" value="1000" step="1000" min="1000" max="10000000">
+        </div>
+        <div class="bet-preset" id="presetGroup">
+            <div class="preset" data-bet="1000">1k</div>
+            <div class="preset" data-bet="10000">10k</div>
+            <div class="preset" data-bet="50000">50k</div>
+            <div class="preset" data-bet="100000">100k</div>
+            <div class="preset" data-bet="500000">500k</div>
+            <div class="preset" data-bet="1000000">1M</div>
+            <div class="preset" data-bet="5000000">5M</div>
+        </div>
+        <div class="bet-row">
+            <span class="bet-label">⚡ TỐI THIỂU 1K - TỐI ĐA 10M</span>
+        </div>
+    </div>
+
+    <!-- Nút bắt đầu phóng máy bay -->
+    <div class="start-btn" id="startBtn">🛫 BẮT ĐẦU</div>
+
+    <!-- Khu vực hiển thị bay & hệ số -->
+    <div class="flight-panel" id="flightPanel">
+        <div class="airplane-img" id="airplaneIcon">🛩️</div>
+        <div class="multiplier" id="multiplierValue">1.00x</div>
+        <div id="flightStatus" class="timer-text">✨ Sẵn sàng phóng máy bay ✨</div>
+        <div class="control-buttons">
+            <div class="cashout-btn" id="cashoutBtn">💰 RÚT TIỀN</div>
+        </div>
+    </div>
+
+    <div class="message-area" id="messageBox">
+        🎮 Nhấn NẠP TIỀN -> Đặt cược -> BẮT ĐẦU -> Rút khi hệ số mong muốn
+    </div>
+    <div class="footer-note">
+        * Máy bay có thể nổ bất cứ lúc nào. Nổ ngay lập tức 10%<br>
+        * Tỉ lệ x: 1.75x(15%), 2x(10%),1.3x(30%),4x(8%),10x(5%),5x(7%),30x(5%),60x(2%),6x(8%), còn lại cơ chế random tổng hợp.
+    </div>
+</div>
+
+<script>
+    // ======================= CẤU HÌNH GAME ======================
+    let balance = 0;             // VND
+    let currentBet = 0;         // lưu cược đang chơi (nếu đang bay)
+    let currentMultiplier = 1.00;
+    let isFlying = false;        // đang trong quá trình bay (đã qua 5s đếm)
+    let isCountingDown = false;   // đang đếm 5s trước bay
+    let countdownInterval = null;
+    let flightInterval = null;    // cập nhật multiplier mỗi 0.1s
+    let explodeTimeout = null;     // không dùng chính, vì cập nhật liên tục kiểm tra nổ
+    
+    // DOM elements
+    const balanceSpan = document.getElementById('balanceDisplay');
+    const betInput = document.getElementById('betAmount');
+    const startBtn = document.getElementById('startBtn');
+    const cashoutBtn = document.getElementById('cashoutBtn');
+    const multiplierSpan = document.getElementById('multiplierValue');
+    const flightStatusDiv = document.getElementById('flightStatus');
+    const messageBox = document.getElementById('messageBox');
+    const airplaneIcon = document.getElementById('airplaneIcon');
+    
+    // Mệnh giá nạp
+    const rechargeValues = [10000, 20000, 50000, 100000, 200000, 500000];
+    const rechargeArea = document.getElementById('rechargeArea');
+    
+    // Tạo nút nạp
+    function renderRechargeButtons() {
+        rechargeArea.innerHTML = '';
+        rechargeValues.forEach(val => {
+            const btn = document.createElement('button');
+            btn.className = 'recharge-btn';
+            btn.innerText = (val/1000).toFixed(0) + 'k';
+            btn.onclick = () => {
+                if(isFlying || isCountingDown) {
+                    showMessage('⚠️ Không thể nạp khi máy bay đang bay!', 'error');
+                    return;
+                }
+                balance += val;
+                updateBalanceUI();
+                showMessage(`✅ Nạp thành công ${formatMoney(val)} VND`, 'success');
+            };
+            rechargeArea.appendChild(btn);
+        });
+        // thêm 500k nếu mệnh giá có 500k (có sẵn)
+        const extraBtn = document.createElement('button');
+        extraBtn.className = 'recharge-btn';
+        extraBtn.innerText = '500k';
+        extraBtn.onclick = () => {
+            if(isFlying || isCountingDown) {
+                showMessage('⚠️ Không thể nạp khi máy bay đang bay!', 'error');
+                return;
+            }
+            balance += 500000;
+            updateBalanceUI();
+            showMessage(`✅ Nạp thành công 500,000 VND`, 'success');
+        };
+        rechargeArea.appendChild(extraBtn);
+    }
+    
+    function formatMoney(num) {
+        return num.toLocaleString('vi-VN');
+    }
+    
+    function updateBalanceUI() {
+        balanceSpan.innerText = formatMoney(balance);
+    }
+    
+    function showMessage(msg, type = 'info') {
+        messageBox.innerHTML = `📢 ${msg}`;
+        if(type === 'error') messageBox.style.color = '#ffaa88';
+        else messageBox.style.color = '#d4ffb0';
+        setTimeout(() => {
+            if(messageBox.innerHTML === `📢 ${msg}`) 
+                messageBox.style.color = '#ffcf9a';
+        }, 2000);
+    }
+    
+    // validate cược
+    function validateAndGetBet() {
+        let rawBet = parseFloat(betInput.value);
+        if(isNaN(rawBet)) rawBet = 1000;
+        let betValue = Math.floor(rawBet);
+        if(betValue < 1000) betValue = 1000;
+        if(betValue > 10000000) betValue = 10000000;
+        betInput.value = betValue;
+        return betValue;
+    }
+    
+    // random hệ số nổ dựa theo xác suất mô tả (nổ tại 1 giá trị multiplier)
+    // Nhưng cơ chế: mỗi lần cập nhật multiplier tăng dần, sẽ random ngưỡng nổ = lấy targetMultiplier
+    // Trường hợp "nổ ngay lập tức" 10% sẽ xử lý riêng ở đầu chuyến bay (sau 5s)
+    // Còn lại: mỗi 0.1s tăng 0.01x, đồng thời xác định điểm nổ theo phân phối cho trước
+    
+    // Hàm lấy multiplier nổ ngẫu nhiên dựa theo tỉ lệ (nếu không phải nổ ngay)
+    function getRandomCrashPoint() {
+        const r = Math.random() * 100; // %
+        // theo dữ liệu: nổ ở mức x cụ thể: 1.75x (15%), 2x(10%),1.3x(30%),4x(8%),10x(5%),5x(7%),30x(5%),60x(2%),6x(8%)
+        // cộng dồn: 
+        // 1.3x: 30% (0-30)
+        // 1.75x: 15% (30-45)
+        // 2x: 10% (45-55)
+        // 4x: 8% (55-63)
+        // 5x: 7% (63-70)
+        // 6x: 8% (70-78)
+        // 10x:5% (78-83)
+        // 30x:5% (83-88)
+        // 60x:2% (88-90)
+        // còn lại 10% rơi vào khoảng nổ trên 60x đến ngẫu nhiên (max 100x) nhưng khống chế vui
+        if(r < 30) return 1.30;
+        else if(r < 45) return 1.75;
+        else if(r < 55) return 2.00;
+        else if(r < 63) return 4.00;
+        else if(r < 70) return 5.00;
+        else if(r < 78) return 6.00;
+        else if(r < 83) return 10.00;
+        else if(r < 88) return 30.00;
+        else if(r < 90) return 60.00;
+        else {
+            // random từ 2x đến 20x nhưng nổ cao hơn 60x tạo kịch tính (thỉnh thoảng bay xa)
+            return parseFloat((Math.random() * 40 + 8).toFixed(2));
+        }
+    }
+    
+    let crashMultiplierTarget = 0;   // giá trị mà máy bay sẽ nổ
+    let instantExplode = false;
+    
+    function resetFlightState() {
+        if(flightInterval) clearInterval(flightInterval);
+        if(countdownInterval) clearInterval(countdownInterval);
+        isFlying = false;
+        isCountingDown = false;
+        currentMultiplier = 1.00;
+        multiplierSpan.innerText = '1.00x';
+        startBtn.classList.remove('disabled-btn');
+        cashoutBtn.classList.remove('disabled-btn');
+        airplaneIcon.style.transform = 'translateX(0px)';
+        airplaneIcon.innerText = '🛩️';
+    }
+    
+    function startCountdown() {
+        if(isFlying || isCountingDown) {
+            showMessage('Máy bay đang hoạt động!', 'error');
+            return;
+        }
+        let betValue = validateAndGetBet();
+        if(betValue > balance) {
+            showMessage(`❌ Số dư không đủ! Cần ${formatMoney(betValue)} VND`, 'error');
+            return;
+        }
+        if(betValue < 1000 || betValue > 10000000) {
+            showMessage('Cược không hợp lệ (tối thiểu 1k, tối đa 10M)', 'error');
+            return;
+        }
+        // trừ tiền cược
+        balance -= betValue;
+        updateBalanceUI();
+        currentBet = betValue;
+        currentMultiplier = 1.00;
+        multiplierSpan.innerText = '1.00x';
+        isCountingDown = true;
+        isFlying = false;
+        startBtn.classList.add('disabled-btn');
+        cashoutBtn.classList.add('disabled-btn');
+        
+        let countdown = 5;
+        flightStatusDiv.innerText = `⏳ CHUẨN BỊ PHÓNG: ${countdown}s`;
+        airplaneIcon.innerText = '🛫';
+        
+        countdownInterval = setInterval(() => {
+            countdown--;
+            if(countdown <= 0) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+                // KẾT THÚC ĐẾM: bắt đầu bay => xác định nổ và bay
+                startFlying();
+            } else {
+                flightStatusDiv.innerText = `⏳ CHUẨN BỊ PHÓNG: ${countdown}s`;
+            }
+        }, 1000);
+    }
+    
+    function startFlying() {
+        isCountingDown = false;
+        isFlying = true;
+        cashoutBtn.classList.remove('disabled-btn'); // cho phép rút
+        
+        // Xác suất nổ ngay lập tức 10% (ngay khi bắt đầu bay và multiplier 1.00)
+        const instantExplodeChance = Math.random() * 100;
+        if(instantExplodeChance < 10) {
+            // Nổ ngay lập tức!
+            instantExplode = true;
+            crashMultiplierTarget = 1.00;
+            flightStatusDiv.innerText = '💥 MÁY BAY NỔ NGAY LẬP TỨC! BẠN THUA 💥';
+            airplaneIcon.innerText = '💣💥';
+            handleExplode(1.00);
+            return;
+        }
+        instantExplode = false;
+        // Xác định target nổ theo phân phối (luôn >1.00)
+        crashMultiplierTarget = getRandomCrashPoint();
+        // đảm bảo crashMultiplierTarget > 1.00 (vì nếu bằng 1 thì giống nổ ngay, nhưng đã xử lý trên)
+        if(crashMultiplierTarget <= 1.00) crashMultiplierTarget = 1.15;
+        
+        flightStatusDiv.innerText = '✈️ ĐANG BAY... ấn RÚT bất cứ lúc nào!';
+        airplaneIcon.innerText = '✈️';
+        
+        // mỗi 0.1s tăng 0.01 multiplier
+        let lastMulti = 1.00;
+        flightInterval = setInterval(() => {
+            if(!isFlying) return;
+            // tăng multiplier
+            let newMulti = currentMultiplier + 0.01;
+            newMulti = parseFloat(newMulti.toFixed(2));
+            currentMultiplier = newMulti;
+            multiplierSpan.innerText = currentMultiplier.toFixed(2) + 'x';
+            
+            // Kiểm tra nổ: nếu multiplier đã đạt hoặc vượt qua crashMultiplierTarget -> nổ
+            if(currentMultiplier >= crashMultiplierTarget) {
+                // MÁY BAY NỔ
+                clearInterval(flightInterval);
+                flightInterval = null;
+                flightStatusDiv.innerText = `💥 NỔ Ở MỨC ${crashMultiplierTarget.toFixed(2)}x! BẠN THUA 💥`;
+                airplaneIcon.innerText = '💥🛩️💥';
+                handleExplode(currentMultiplier);
+            }
+        }, 100);
+    }
+    
+    function handleExplode(multiplierAtExplode) {
+        if(!isFlying) return;
+        isFlying = false;
+        if(flightInterval) { clearInterval(flightInterval); flightInterval = null; }
+        // mất cược (đã trừ từ đầu) => không hoàn gì, thông báo
+        showMessage(`💔 Thua cược! Máy bay nổ ở mức ${multiplierAtExplode.toFixed(2)}x. Mất ${formatMoney(currentBet)} VND`, 'error');
+        currentBet = 0;
+        currentMultiplier = 1.00;
+        startBtn.classList.remove('disabled-btn');
+        cashoutBtn.classList.add('disabled-btn');
+        // reset lại trạng thái giao diện sau 1.5s
+        setTimeout(() => {
+            if(!isFlying && !isCountingDown) {
+                multiplierSpan.innerText = '1.00x';
+                flightStatusDiv.innerText = '🕊️ Sẵn sàng phóng lại 🕊️';
+                airplaneIcon.innerText = '🛩️';
+            }
+        }, 1500);
+    }
+    
+    function cashout() {
+        if(!isFlying) {
+            showMessage('⚠️ Không có chuyến bay nào đang hoạt động!', 'error');
+            return;
+        }
+        // rút tiền: thưởng = cược * multiplier
+        const winAmount = currentBet * currentMultiplier;
+        const roundedWin = Math.floor(winAmount);
+        balance += roundedWin;
+        updateBalanceUI();
+        showMessage(`🎉 RÚT THÀNH CÔNG! Bạn nhận được ${formatMoney(roundedWin)} VND (${currentBet.toLocaleString()} x ${currentMultiplier.toFixed(2)}) 🎉`, 'success');
+        
+        // kết thúc chuyến bay an toàn
+        if(flightInterval) clearInterval(flightInterval);
+        flightInterval = null;
+        isFlying = false;
+        flightStatusDiv.innerText = '✅ Đã rút tiền, máy bay hạ cánh an toàn!';
+        airplaneIcon.innerText = '🏆🛬';
+        startBtn.classList.remove('disabled-btn');
+        cashoutBtn.classList.add('disabled-btn');
+        currentBet = 0;
+        multiplierSpan.innerText = '1.00x';
+        setTimeout(() => {
+            if(!isFlying && !isCountingDown) {
+                flightStatusDiv.innerText = '✨ Sẵn sàng phóng máy bay ✨';
+                airplaneIcon.innerText = '🛩️';
+            }
+        }, 1800);
+    }
+    
+    // Sự kiện preset cược
+    function setupPresets() {
+        const presets = document.querySelectorAll('.preset');
+        presets.forEach(preset => {
+            preset.addEventListener('click', (e) => {
+                if(isFlying || isCountingDown) {
+                    showMessage('Không thể đổi cược khi đang bay!', 'error');
+                    return;
+                }
+                let val = parseInt(preset.getAttribute('data-bet'));
+                if(val >= 1000 && val <= 10000000) {
+                    betInput.value = val;
+                }
+            });
+        });
+    }
+    
+    // Sự kiện chính
+    startBtn.addEventListener('click', () => {
+        if(isFlying || isCountingDown) {
+            showMessage('Đã có máy bay đang bay hoặc đếm ngược!', 'error');
+            return;
+        }
+        startCountdown();
+    });
+    
+    cashoutBtn.addEventListener('click', cashout);
+    
+    betInput.addEventListener('change', () => {
+        if(isFlying || isCountingDown) return;
+        let v = validateAndGetBet();
+        betInput.value = v;
+    });
+    
+    // khởi tạo giao diện
+    renderRechargeButtons();
+    setupPresets();
+    updateBalanceUI();
+    // mặc định disable cashout ban đầu
+    cashoutBtn.classList.add('disabled-btn');
+    startBtn.classList.remove('disabled-btn');
+    
+    // hiển thị xác suất gợi ý trong message
+    setTimeout(() => {
+        showMessage('💡 Nạp tiền -> đặt cược -> BẮT ĐẦU -> rút khi hệ số mong muốn! Chúc may mắn!', 'info');
+    }, 500);
+</script>
+</body>
+</html>
+```
